@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play a retro pixel three-point shooting game and vote for your favorite Kristaps Porziņģis era.">
+  <title>Play | Kristaps Porziņģis</title><link rel="stylesheet" href="style.css?v=4"><script src="script.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About KP</a><a href="career.html">Career</a><a href="stats.html">Stats</a><a href="highlights.html">Highlights</a><a href="play.html" aria-current="page">Play</a><a href="news.html">News</a><a href="gallery.html">Gallery</a></nav></div></header>
+<main>
+<section><div class="wrap">
+  <p class="eyebrow">Arcade mode</p><h2>Pixel three-point shootout</h2>
+  <p class="lead">Stop the moving power meter in the green zone to sink the shot. Build a streak and chase a perfect score.</p>
+  <div class="game card">
+    <div class="game-score"><span>Score <strong id="game-score">0</strong></span><span>Streak <strong id="game-streak">0</strong></span><span>Shots <strong id="game-shots">0</strong></span></div>
+    <div class="court" aria-hidden="true">
+      <div class="hoop"><span></span></div>
+      <div id="game-ball" class="game-ball"></div>
+      <div class="court-line"></div>
+    </div>
+    <div class="power-wrap" aria-label="Shot power meter"><div class="power-zone"></div><div id="power-marker"></div></div>
+    <p id="game-message" class="game-message" aria-live="polite">Press SHOOT when the marker reaches the green zone.</p>
+    <div class="buttons">
+      <button id="shoot-button" class="btn" type="button">Shoot</button>
+      <button id="reset-game" class="btn secondary" type="button">Reset</button>
+      <label class="sound-toggle"><input id="sound-toggle" type="checkbox" checked> 8-bit sound</label>
+    </div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Fan vote</p><h2>Which KP era is your favorite?</h2><p class="muted">Your vote is saved in this browser. Percentages include starter votes so the chart is never empty.</p></div>
+  <div class="card vote" id="fan-vote">
+    <button type="button" data-vote="knicks">Knicks rising star</button>
+    <button type="button" data-vote="mavericks">Mavericks comeback</button>
+    <button type="button" data-vote="wizards">Wizards scoring peak</button>
+    <button type="button" data-vote="celtics">Celtics champion</button>
+    <button type="button" data-vote="warriors">Warriors new chapter</button>
+    <div id="vote-results" aria-live="polite"></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© <span id="year"></span> KP Fan Site · Unofficial fan-made website.</p></div></footer>
+</body></html>

@@ -33,3 +33,13 @@ Then visit <http://localhost:8000>.
 ## Disclaimer
 
 This is an unofficial fan-made website and is not affiliated with Kristaps Porziņģis, the NBA, or any team. Player information and statistics can change, so check reliable sources before updating the site.
+
+## Features
+
+- Original pixel-art KP character
+- Retro three-point shooting mini game with optional 8-bit sound
+- Career Mode level select
+- Latest-news status board
+- Pixel gallery
+- Fan vote saved in the visitor's browser
+- English / Latvian toggle for navigation and key headings
