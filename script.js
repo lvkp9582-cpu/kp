@@ -142,7 +142,7 @@ if (shootButton) {
     if (good) { score += 3; streak += 1; message.textContent = streak >= 3 ? `ON FIRE! ${streak} in a row!` : "SWISH! Three points!"; }
     else { streak = 0; message.textContent = position < 43 ? "Too soft — off the front rim." : "Too strong — off the backboard."; }
     beep(good);
-    scoreEl.textContent = score; streakEl.textContent = streak; shotsEl.textContent = shots;
+    scoreEl.textContent = score; streakEl.textContent = streak; shotsEl.textContent = shots; if (window.updateArcadeRecord) window.updateArcadeRecord(score, streak, shots, good);
     setTimeout(() => { ball.classList.remove("shoot-good", "shoot-bad"); locked = false; }, 950);
   });
   document.querySelector("#reset-game").addEventListener("click", () => {
@@ -173,4 +173,218 @@ if (voteBox) {
     button.addEventListener("click", () => { localStorage.setItem("kp-favorite-era", button.dataset.vote); renderVote(); });
   });
   renderVote();
+}
+
+// Upgrade bundle: records, achievements and daily fact
+const leaderboard = document.querySelector("#leaderboard");
+function getRecord() {
+  try { return JSON.parse(localStorage.getItem("kp-arcade-record")) || {}; } catch { return {}; }
+}
+function renderRecord() {
+  if (!leaderboard) return;
+  const r = getRecord();
+  leaderboard.innerHTML = [
+    ["Best score", r.bestScore || 0], ["Best streak", r.bestStreak || 0],
+    ["Total shots", r.totalShots || 0], ["Total makes", r.totalMakes || 0],
+    ["Accuracy", r.totalShots ? `${Math.round((r.totalMakes / r.totalShots) * 100)}%` : "—"]
+  ].map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`).join("");
+  const badges = [
+    ["First Swish", (r.totalMakes || 0) >= 1], ["On Fire", (r.bestStreak || 0) >= 3],
+    ["Sharpshooter", (r.bestScore || 0) >= 15], ["Unicorn Mode", (r.bestStreak || 0) >= 5],
+    ["Arcade Regular", (r.totalShots || 0) >= 25]
+  ];
+  document.querySelector("#achievements").innerHTML = badges.map(([name, unlocked]) =>
+    `<span class="badge ${unlocked ? "unlocked" : ""}">${unlocked ? "★" : "☆"} ${name}</span>`).join("");
+}
+window.updateArcadeRecord = (score, streak, shots, good) => {
+  const r = getRecord();
+  r.bestScore = Math.max(r.bestScore || 0, score);
+  r.bestStreak = Math.max(r.bestStreak || 0, streak);
+  r.totalShots = (r.totalShots || 0) + 1;
+  r.totalMakes = (r.totalMakes || 0) + (good ? 1 : 0);
+  localStorage.setItem("kp-arcade-record", JSON.stringify(r));
+  renderRecord();
+};
+renderRecord();
+const dailyFacts = [
+  "KP was born in Liepāja, Latvia, on 2 August 1995.",
+  "Porziņģis was drafted fourth overall by the New York Knicks in 2015.",
+  "He made the NBA All-Rookie First Team in 2016.",
+  "KP became an NBA All-Star in 2018.",
+  "He won an NBA championship with the Boston Celtics in 2024.",
+  "At 7 ft 2 in, KP combines rim protection with genuine three-point range.",
+  "Before the NBA, Porziņģis developed in Spain with Sevilla."
+];
+const dailyFact = document.querySelector("#daily-fact");
+if (dailyFact) {
+  const day = Math.floor(Date.now() / 86400000);
+  dailyFact.textContent = dailyFacts[day % dailyFacts.length];
+}
+
+// Quiz Battle
+const quizQuestion = document.querySelector("#quiz-question");
+if (quizQuestion) {
+  const questions = [
+    ["Where was KP born?", ["Riga", "Liepāja", "Tallinn", "Vilnius"], 1],
+    ["Which team drafted KP?", ["Mavericks", "Celtics", "Knicks", "Wizards"], 2],
+    ["What is KP's nickname?", ["The Unicorn", "The Latvian Laser", "Big Z", "The Tower"], 0],
+    ["With which team did KP win the 2024 title?", ["Heat", "Celtics", "Knicks", "Warriors"], 1],
+    ["How tall is KP listed?", ["6 ft 10 in", "7 ft 0 in", "7 ft 2 in", "7 ft 4 in"], 2]
+  ];
+  let index = 0, score = 0, lives = 3;
+  const optionsBox = document.querySelector("#quiz-options");
+  const message = document.querySelector("#quiz-message");
+  function renderQuiz() {
+    document.querySelector("#quiz-score").textContent = score;
+    document.querySelector("#quiz-lives").textContent = "♥".repeat(Math.max(0, lives)) || "—";
+    document.querySelector("#quiz-progress").textContent = `${Math.min(index + 1, 5)} / 5`;
+    if (index >= questions.length || lives <= 0) {
+      quizQuestion.textContent = lives > 0 ? "You cleared Quiz Battle!" : "Game over — try again!";
+      optionsBox.innerHTML = "";
+      message.textContent = `Final score: ${score}`;
+      return;
+    }
+    const [question, options, answer] = questions[index];
+    quizQuestion.textContent = question;
+    optionsBox.innerHTML = "";
+    options.forEach((option, i) => {
+      const button = document.createElement("button");
+      button.type = "button"; button.textContent = option;
+      button.addEventListener("click", () => {
+        if (i === answer) { score += 100; message.textContent = "Correct! +100"; }
+        else { lives -= 1; message.textContent = `Wrong — the answer was ${options[answer]}.`; }
+        index += 1; renderQuiz();
+      });
+      optionsBox.appendChild(button);
+    });
+  }
+  document.querySelector("#quiz-restart").addEventListener("click", () => {
+    index = 0; score = 0; lives = 3; message.textContent = ""; renderQuiz();
+  });
+  renderQuiz();
+}
+
+// Build Your KP card
+const cardCanvas = document.querySelector("#player-card-canvas");
+if (cardCanvas) {
+  const ctx = cardCanvas.getContext("2d");
+  function drawCard() {
+    const era = document.querySelector("#build-era").value;
+    const skill = document.querySelector("#build-skill").value;
+    const color = document.querySelector("#build-color").value;
+    const name = document.querySelector("#build-name").value.trim() || "Player 1";
+    ctx.fillStyle = "#f7f2ed"; ctx.fillRect(0, 0, 720, 960);
+    ctx.fillStyle = color; ctx.fillRect(0, 0, 720, 300); ctx.fillRect(0, 660, 720, 300);
+    ctx.strokeStyle = "#171213"; ctx.lineWidth = 16; ctx.strokeRect(8, 8, 704, 944);
+    ctx.fillStyle = "#171213"; ctx.textAlign = "center";
+    ctx.font = "bold 150px monospace"; ctx.fillText("KP", 360, 500);
+    ctx.font = "bold 44px monospace"; ctx.fillText("PORZIŅĢIS", 360, 570);
+    ctx.font = "34px monospace"; ctx.fillText(era.toUpperCase(), 360, 625);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 38px monospace";
+    ctx.fillText(skill.toUpperCase(), 360, 770);
+    ctx.font = "32px monospace"; ctx.fillText(`FAN: ${name.toUpperCase()}`, 360, 835);
+  }
+  ["build-era", "build-skill", "build-color", "build-name"].forEach((id) =>
+    document.querySelector(`#${id}`).addEventListener("input", drawCard));
+  document.querySelector("#download-card").addEventListener("click", () => {
+    const link = document.createElement("a");
+    link.download = "kp-player-card.png"; link.href = cardCanvas.toDataURL("image/png"); link.click();
+  });
+  drawCard();
+}
+
+// Season log filter
+const seasonLog = document.querySelector("#season-log");
+if (seasonLog) {
+  const seasons = [
+    ["2015–16", "Knicks", "14.3 PTS · 7.3 REB · 1.9 BLK"], ["2016–17", "Knicks", "18.1 PTS · 7.2 REB · 2.0 BLK"],
+    ["2017–18", "Knicks", "22.7 PTS · 6.6 REB · 2.4 BLK"], ["2019–20", "Mavericks", "20.4 PTS · 9.5 REB · 2.0 BLK"],
+    ["2020–21", "Mavericks", "20.1 PTS · 8.9 REB · 1.3 BLK"], ["2022–23", "Wizards", "23.2 PTS · 8.4 REB · 1.5 BLK"],
+    ["2023–24", "Celtics", "20.1 PTS · 7.2 REB · 1.9 BLK"], ["2024–25", "Celtics", "19.5 PTS · 6.8 REB · 1.5 BLK"],
+    ["2025–26", "Hawks/Warriors", "16.7 PTS · 5.2 REB · 1.2 BLK"]
+  ];
+  const filter = document.querySelector("#season-filter");
+  function renderSeasons() {
+    seasonLog.innerHTML = seasons.filter((row) => filter.value === "all" || row[1] === filter.value)
+      .map(([season, team, line]) => `<div><span>${season} · ${team}</span><strong>${line}</strong></div>`).join("");
+  }
+  filter.addEventListener("change", renderSeasons); renderSeasons();
+}
+
+// Compare mode
+const compareSelect = document.querySelector("#compare-select");
+if (compareSelect) {
+  const players = {
+    kp: ["Kristaps Porziņģis", "7 ft 2 in", "19.5", "36.4%", "1.8"],
+    wembanyama: ["Victor Wembanyama", "7 ft 4 in", "22.5", "35.2%", "3.8"],
+    holmgren: ["Chet Holmgren", "7 ft 1 in", "16.6", "37.2%", "2.3"],
+    davis: ["Anthony Davis", "6 ft 10 in", "24.1", "29.6%", "2.3"]
+  };
+  function card(player) {
+    return `<article class="card"><h3>${player[0]}</h3><div class="record-list">
+      <div><span>Height</span><strong>${player[1]}</strong></div>
+      <div><span>Points / game</span><strong>${player[2]}</strong></div>
+      <div><span>Three-point %</span><strong>${player[3]}</strong></div>
+      <div><span>Blocks / game</span><strong>${player[4]}</strong></div></div></article>`;
+  }
+  function renderCompare() {
+    document.querySelector("#compare-result").innerHTML = card(players.kp) + card(players[compareSelect.value]);
+  }
+  compareSelect.addEventListener("change", renderCompare); renderCompare();
+}
+
+// Wallpaper generator
+const wallpaperButton = document.querySelector("#download-wallpaper");
+if (wallpaperButton) {
+  wallpaperButton.addEventListener("click", () => {
+    const canvas = document.createElement("canvas"); canvas.width = 1080; canvas.height = 1920;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#7a1226"; ctx.fillRect(0, 0, 1080, 760); ctx.fillRect(0, 1160, 1080, 760);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 760, 1080, 400);
+    ctx.fillStyle = "#7a1226"; ctx.textAlign = "center";
+    ctx.font = "bold 240px monospace"; ctx.fillText("KP", 540, 985);
+    ctx.font = "bold 64px monospace"; ctx.fillText("PORZIŅĢIS", 540, 1085);
+    const link = document.createElement("a");
+    link.download = "kp-latvia-wallpaper.png"; link.href = canvas.toDataURL("image/png"); link.click();
+  });
+}
+
+// Guestbook and sharing
+const guestbookForm = document.querySelector("#guestbook-form");
+if (guestbookForm) {
+  const list = document.querySelector("#guestbook-list");
+  function getMessages() {
+    try { return JSON.parse(localStorage.getItem("kp-guestbook")) || []; } catch { return []; }
+  }
+  function renderMessages() {
+    const messages = getMessages();
+    list.innerHTML = messages.length ? messages.map((item) =>
+      `<article><strong></strong><p></p></article>`).join("") : `<article><p>No messages yet — be the first fan to sign.</p></article>`;
+    [...list.querySelectorAll("article")].forEach((article, i) => {
+      if (!messages[i]) return;
+      article.querySelector("strong").textContent = messages[i].name;
+      article.querySelector("p").textContent = messages[i].message;
+    });
+  }
+  guestbookForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const messages = getMessages();
+    messages.unshift({ name: document.querySelector("#guest-name").value.trim(), message: document.querySelector("#guest-message").value.trim() });
+    localStorage.setItem("kp-guestbook", JSON.stringify(messages.slice(0, 30)));
+    guestbookForm.reset(); renderMessages();
+  });
+  renderMessages();
+}
+const shareButton = document.querySelector("#share-site");
+if (shareButton) {
+  shareButton.addEventListener("click", async () => {
+    const data = { title: "Kristaps Porziņģis Fan Site", text: "A retro pixel fan site celebrating KP and Latvia.", url: "https://lvkp9582-cpu.github.io/kristaps-porzingis/" };
+    if (navigator.share) await navigator.share(data);
+    else { await navigator.clipboard.writeText(data.url); shareButton.textContent = "Link copied!"; }
+  });
+}
+
+// PWA offline support
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }

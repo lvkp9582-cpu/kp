@@ -43,3 +43,6 @@ This is an unofficial fan-made website and is not affiliated with Kristaps Porzi
 - Pixel gallery
 - Fan vote saved in the visitor's browser
 - English / Latvian toggle for navigation and key headings
+- Arcade leaderboard, achievements, Quiz Battle, player-card builder and daily fact
+- Stylized shot chart, filterable season log, career map and compare mode
+- Wallpaper generator, local guestbook, sharing and installable PWA support

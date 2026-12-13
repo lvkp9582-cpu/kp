@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Play a retro pixel three-point shooting game and vote for your favorite Kristaps Porziņģis era.">
-  <title>Play | Kristaps Porziņģis</title><link rel="stylesheet" href="style.css?v=5"><script src="script.js" defer></script>
+  <title>Play | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=6"><script src="script.js" defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
@@ -25,6 +25,38 @@
       <button id="shoot-button" class="btn" type="button">Shoot</button>
       <button id="reset-game" class="btn secondary" type="button">Reset</button>
       <label class="sound-toggle"><input id="sound-toggle" type="checkbox" checked> 8-bit sound</label>
+    </div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">High scores</p><h2>Leaderboard and achievements</h2></div>
+  <div class="grid two">
+    <article class="card"><h3>Your arcade record</h3><div id="leaderboard" class="record-list"></div></article>
+    <article class="card"><h3>Achievement badges</h3><div id="achievements" class="badges"></div></article>
+  </div>
+  <article class="card" style="margin-top:22px"><span class="tag">Daily KP fact</span><p id="daily-fact" class="daily-fact"></p></article>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Quiz battle</p><h2>Beat the clock</h2><p class="muted">Five questions, three lives. Correct answers score points; wrong answers cost a life.</p></div>
+  <div class="card quiz-battle">
+    <div class="game-score"><span>Score <strong id="quiz-score">0</strong></span><span>Lives <strong id="quiz-lives">♥♥♥</strong></span><span>Question <strong id="quiz-progress">1 / 5</strong></span></div>
+    <h3 id="quiz-question"></h3><div id="quiz-options"></div>
+    <p id="quiz-message" class="game-message" aria-live="polite"></p>
+    <button id="quiz-restart" class="btn secondary" type="button">Restart quiz</button>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Build your KP</p><h2>Make a player card</h2></div>
+  <div class="grid two">
+    <form class="card builder" id="card-builder">
+      <label>Era <select id="build-era"><option>Latvia</option><option>Knicks</option><option>Mavericks</option><option>Wizards</option><option>Celtics</option><option>Warriors</option></select></label>
+      <label>Super skill <select id="build-skill"><option>Three-point shooting</option><option>Rim protection</option><option>Post scoring</option><option>Court vision</option></select></label>
+      <label>Card colour <select id="build-color"><option value="#7a1226">Latvia maroon</option><option value="#171213">Retro black</option><option value="#0b6e4f">Champion green</option><option value="#1d4ed8">Arcade blue</option></select></label>
+      <label>Your fan name <input id="build-name" maxlength="24" placeholder="Player 1"></label>
+    </form>
+    <div>
+      <canvas id="player-card-canvas" width="720" height="960" aria-label="Your generated KP player card"></canvas>
+      <div class="buttons"><button id="download-card" class="btn" type="button">Download card</button></div>
     </div>
   </div>
 </div></section>

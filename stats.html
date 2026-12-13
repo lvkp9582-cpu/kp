@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Kristaps Porziņģis season-by-season NBA stats and an interactive chart.">
-  <title>Stats | Kristaps Porziņģis</title><link rel="stylesheet" href="style.css?v=5"><script src="script.js" defer></script>
+  <title>Stats | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=6"><script src="script.js" defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
@@ -38,6 +38,22 @@
     </tbody>
   </table></div>
   <p class="muted">Compiled from public sources including RealGM. Last updated 13 December 2026.</p>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Shot chart</p><h2>Where KP does damage</h2><p class="muted">A stylized fan-site chart showing his best-known scoring zones, not official tracking data.</p></div>
+  <div class="shot-chart" role="img" aria-label="Stylized basketball court showing strong scoring zones at the rim, elbows and top of the arc">
+    <div class="zone z-rim">RIM<br><strong>ELITE</strong></div><div class="zone z-left">LEFT ELBOW<br><strong>STRONG</strong></div><div class="zone z-right">RIGHT ELBOW<br><strong>STRONG</strong></div><div class="zone z-top">TOP THREE<br><strong>DANGER</strong></div><div class="zone z-corner">CORNER THREE<br><strong>SPOT-UP</strong></div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Season log</p><h2>Filter the journey</h2></div>
+  <label class="filter-label">Team <select id="season-filter"><option value="all">All teams</option><option>Knicks</option><option>Mavericks</option><option>Wizards</option><option>Celtics</option><option>Hawks/Warriors</option></select></label>
+  <div id="season-log" class="record-list card"></div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Compare mode</p><h2>Unicorns and giants</h2><p class="muted">A simple snapshot comparison of height, career scoring, three-point shooting and blocks.</p></div>
+  <label class="filter-label">Compare KP with <select id="compare-select"><option value="wembanyama">Victor Wembanyama</option><option value="holmgren">Chet Holmgren</option><option value="davis">Anthony Davis</option></select></label>
+  <div id="compare-result" class="grid two"></div>
 </div></section>
 </main>
 <footer><div class="wrap"><p>© <span id="year"></span> KP Fan Site · Unofficial fan-made website.</p></div></footer>

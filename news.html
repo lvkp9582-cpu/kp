@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Latest Kristaps Porziņģis status and fan-site updates.">
-  <title>News | Kristaps Porziņģis</title><link rel="stylesheet" href="style.css?v=5"><script src="script.js" defer></script>
+  <title>News | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=6"><script src="script.js" defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
@@ -21,6 +21,19 @@
     <a class="btn" href="https://www.nba.com/search?query=Kristaps%20Porzingis" target="_blank" rel="noopener">Search NBA.com</a>
     <a class="btn secondary" href="https://www.youtube.com/results?search_query=Kristaps+Porzingis+highlights" target="_blank" rel="noopener">Watch highlights</a>
   </div>
-</div></section></main>
+</div></section><section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Guestbook</p><h2>Leave a message for KP</h2><p class="muted">Messages are saved in this browser on this device.</p></div>
+  <form id="guestbook-form" class="card builder">
+    <label>Your name <input id="guest-name" maxlength="30" required placeholder="KP fan"></label>
+    <label>Message <textarea id="guest-message" maxlength="180" required placeholder="Stay healthy, Unicorn!"></textarea></label>
+    <button class="btn" type="submit">Sign guestbook</button>
+  </form>
+  <div id="guestbook-list" class="guestbook-list"></div>
+  <div class="buttons">
+    <button id="share-site" class="btn" type="button">Share this site</button>
+    <a class="btn secondary" href="https://twitter.com/intent/tweet?text=Kristaps%20Porzi%C5%86%C4%A3is%20pixel%20fan%20site&url=https%3A%2F%2Flvkp9582-cpu.github.io%2Fkristaps-porzingis%2F" target="_blank" rel="noopener">Share on X</a>
+  </div>
+</div></section>
+</main>
 <footer><div class="wrap"><p>© <span id="year"></span> KP Fan Site · Unofficial fan-made website.</p></div></footer>
 </body></html>
