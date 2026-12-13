@@ -36,7 +36,7 @@ This is an unofficial fan-made website and is not affiliated with Kristaps Porzi
 
 ## Features
 
-- Original pixel-art KP character
+- Latvian flag hero design
 - Retro three-point shooting mini game with optional 8-bit sound
 - Career Mode level select
 - Latest-news status board
