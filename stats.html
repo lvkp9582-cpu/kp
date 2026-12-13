@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kristaps Porziņģis season-by-season NBA stats and an interactive chart.">
+  <title>Stats | Kristaps Porziņģis</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
+<nav aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About KP</a><a href="career.html">Career</a><a href="stats.html" aria-current="page">Stats</a><a href="highlights.html">Highlights</a></nav></div></header>
+<main>
+<section><div class="wrap">
+  <p class="eyebrow">Stats lab</p><h2>The numbers tell the story</h2>
+  <p class="lead">Choose a stat to see how KP has changed from season to season. He missed the 2018–19 season through injury, so it is not included in the chart.</p>
+  <div class="chart-controls" aria-label="Choose chart statistic">
+    <button type="button" data-metric="pts" class="active">Points</button>
+    <button type="button" data-metric="reb">Rebounds</button>
+    <button type="button" data-metric="blk">Blocks</button>
+    <button type="button" data-metric="three">3P%</button>
+  </div>
+  <div id="chart" class="chart" aria-live="polite"></div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Season by season</p><h2>Regular-season averages</h2><p class="muted">Per-game averages. The 2021–22 and 2025–26 rows combine his time with two teams.</p></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Season</th><th>Team</th><th>Games</th><th>Points</th><th>Rebounds</th><th>Assists</th><th>Blocks</th><th>3P%</th></tr></thead>
+    <tbody>
+      <tr><td>2015–16</td><td>Knicks</td><td>72</td><td>14.3</td><td>7.3</td><td>1.3</td><td>1.9</td><td>33.3%</td></tr>
+      <tr><td>2016–17</td><td>Knicks</td><td>66</td><td>18.1</td><td>7.2</td><td>1.5</td><td>2.0</td><td>35.7%</td></tr>
+      <tr><td>2017–18</td><td>Knicks</td><td>48</td><td>22.7</td><td>6.6</td><td>1.2</td><td>2.4</td><td>39.5%</td></tr>
+      <tr><td>2019–20</td><td>Mavericks</td><td>57</td><td>20.4</td><td>9.5</td><td>1.8</td><td>2.0</td><td>35.2%</td></tr>
+      <tr><td>2020–21</td><td>Mavericks</td><td>43</td><td>20.1</td><td>8.9</td><td>1.6</td><td>1.3</td><td>37.6%</td></tr>
+      <tr><td>2021–22</td><td>Mavericks / Wizards</td><td>51</td><td>20.2</td><td>8.1</td><td>2.3</td><td>1.6</td><td>31.0%</td></tr>
+      <tr><td>2022–23</td><td>Wizards</td><td>65</td><td>23.2</td><td>8.4</td><td>2.7</td><td>1.5</td><td>38.5%</td></tr>
+      <tr><td>2023–24</td><td>Celtics</td><td>57</td><td>20.1</td><td>7.2</td><td>2.0</td><td>1.9</td><td>37.5%</td></tr>
+      <tr><td>2024–25</td><td>Celtics</td><td>42</td><td>19.5</td><td>6.8</td><td>2.1</td><td>1.5</td><td>41.2%</td></tr>
+      <tr><td>2025–26</td><td>Hawks / Warriors</td><td>32</td><td>16.7</td><td>5.2</td><td>2.5</td><td>1.2</td><td>33.8%</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted">Compiled from public sources including RealGM. Last updated 13 December 2026.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>© <span id="year"></span> KP Fan Site · Unofficial fan-made website.</p></div></footer>
+</body></html>
