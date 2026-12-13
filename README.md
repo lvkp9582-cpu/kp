@@ -8,6 +8,8 @@ An English-language fan website about Kristaps Porziņģis, featuring:
 - Stats center with an interactive chart and season-by-season table
 - Highlights and a fan quiz
 
+The design uses a minimalist Latvian-inspired maroon, white and black palette.
+
 ## Preview locally
 
 Open `index.html` in a browser, or run this command in the project folder:
