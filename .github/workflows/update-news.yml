@@ -1,0 +1,36 @@
+name: Update KP news
+
+on:
+  schedule:
+    # 01:17 UTC is 09:17 in Hong Kong.
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-kp-news
+  cancel-in-progress: false
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Collect latest headlines
+        run: python3 scripts/update_news.py
+
+      - name: Commit changed headlines
+        run: |
+          if git diff --quiet -- news.json; then
+            echo "No headline changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git commit -m "Update KP news headlines"
+          git push
