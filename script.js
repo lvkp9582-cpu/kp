@@ -429,3 +429,13 @@ if (autoNews) {
       if (updated) updated.textContent = "Automatic headlines are temporarily unavailable.";
     });
 }
+
+// Recovery day counter: announcement day counts as Day 1.
+document.querySelectorAll("[data-recovery-start]").forEach((counter) => {
+  const [year, month, day] = counter.dataset.recoveryStart.split("-").map(Number);
+  const start = Date.UTC(year, month - 1, day);
+  const today = new Date();
+  const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const days = Math.max(1, Math.floor((todayUtc - start) / 86400000) + 1);
+  counter.querySelectorAll("[data-recovery-days]").forEach((el) => { el.textContent = days; });
+});
