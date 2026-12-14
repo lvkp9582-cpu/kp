@@ -388,3 +388,44 @@ if (shareButton) {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
+
+// Automatically collected KP headlines (updated daily by GitHub Actions)
+const autoNews = document.querySelector("#auto-news");
+if (autoNews) {
+  const updated = document.querySelector("#auto-news-updated");
+  const dateFormat = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" });
+  fetch(`news.json?v=${Date.now()}`, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) throw new Error("News feed unavailable");
+      return response.json();
+    })
+    .then((data) => {
+      const items = Array.isArray(data.items) ? data.items.slice(0, 6) : [];
+      if (!items.length) throw new Error("No headlines available");
+      autoNews.replaceChildren(...items.map((item) => {
+        const article = document.createElement("article");
+        article.className = "card auto-news-card";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = dateFormat.format(new Date(item.published_at));
+        const heading = document.createElement("h3");
+        heading.textContent = item.title;
+        const source = document.createElement("p");
+        source.textContent = item.source || "News source";
+        const link = document.createElement("a");
+        link.href = item.url;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "Read source →";
+        article.append(tag, heading, source, link);
+        return article;
+      }));
+      if (updated && data.updated_at) {
+        updated.textContent = `Last updated ${dateFormat.format(new Date(data.updated_at))}`;
+      }
+    })
+    .catch(() => {
+      autoNews.innerHTML = `<article class="card"><h3>Headlines are taking a timeout</h3><p>Please check NBA.com for the latest KP updates.</p></article>`;
+      if (updated) updated.textContent = "Automatic headlines are temporarily unavailable.";
+    });
+}

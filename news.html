@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Latest Kristaps Porziņģis status and fan-site updates.">
-  <title>News | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=6"><script src="script.js" defer></script>
+  <title>News | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=7"><script src="script.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
@@ -16,7 +16,14 @@
     <article class="card"><span class="tag">Current team</span><h3>Golden State Warriors</h3><p>KP joined Golden State in 2026 after time with Atlanta. His next on-court chapter depends on his recovery and official team updates.</p></article>
     <article class="card"><span class="tag">Career file</span><h3>Champion and All-Star</h3><p>From fourth overall pick to NBA All-Star and 2024 champion, his journey already spans six NBA teams.</p><a href="career.html">Open Career Mode →</a></article>
   </div>
-  <div class="notice" style="margin-top:28px"><strong>How this page works:</strong> news cards are dated and only added after checking reliable reporting or official team information. For live scores and schedules, check the NBA or the Warriors directly.</div>
+  <div class="auto-news-head">
+    <div><p class="eyebrow">Auto update</p><h2>Latest headlines</h2></div>
+    <p id="auto-news-updated" class="muted">Loading the latest headlines…</p>
+  </div>
+  <div id="auto-news" class="grid auto-news" aria-live="polite">
+    <article class="card"><h3>Loading headlines…</h3><p>Checking the latest KP news feed.</p></article>
+  </div>
+  <div class="notice" style="margin-top:28px"><strong>How this page works:</strong> headlines are collected automatically every day from major sports and news sources. Some may describe reports or trade rumours rather than confirmed facts, so open the source before treating a headline as settled. For live scores and schedules, check the NBA or the Warriors directly.</div>
   <div class="buttons">
     <a class="btn" href="https://www.nba.com/search?query=Kristaps%20Porzingis" target="_blank" rel="noopener">Search NBA.com</a>
     <a class="btn secondary" href="https://www.youtube.com/results?search_query=Kristaps+Porzingis+highlights" target="_blank" rel="noopener">Watch highlights</a>
