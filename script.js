@@ -439,3 +439,102 @@ document.querySelectorAll("[data-recovery-start]").forEach((counter) => {
   const days = Math.max(1, Math.floor((todayUtc - start) / 86400000) + 1);
   counter.querySelectorAll("[data-recovery-days]").forEach((el) => { el.textContent = days; });
 });
+
+// Design Your Unicorn souvenir maker
+const unicornCanvas = document.querySelector("#unicorn-canvas");
+if (unicornCanvas) {
+  const ctx = unicornCanvas.getContext("2d");
+  const fields = ["unicorn-name", "unicorn-body", "unicorn-mane", "unicorn-horn", "unicorn-background", "unicorn-accessory", "unicorn-power"];
+  const value = (id) => document.querySelector(`#${id}`).value;
+  const rect = (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+  const pixel = (x, y, color, size = 36) => rect(x * size, y * size, size, size, color);
+
+  function drawBackground(kind) {
+    if (kind === "latvia") {
+      rect(0, 0, 1080, 430, "#7a1226"); rect(0, 430, 1080, 220, "#ffffff"); rect(0, 650, 1080, 430, "#7a1226");
+    } else if (kind === "court") {
+      rect(0, 0, 1080, 700, "#fff8ea"); rect(0, 700, 1080, 380, "#e8c39a");
+      ctx.strokeStyle = "#7a1226"; ctx.lineWidth = 12;
+      ctx.beginPath(); ctx.arc(540, 760, 210, 0, Math.PI * 2); ctx.stroke();
+      rect(760, 150, 190, 130, "#ffffff"); ctx.strokeRect(760, 150, 190, 130); rect(805, 280, 100, 18, "#e86a17");
+    } else if (kind === "night") {
+      rect(0, 0, 1080, 1080, "#171213");
+      for (let i = 0; i < 90; i++) pixel((i * 7) % 30, (i * 11) % 24, i % 3 ? "#ffffff" : "#f59e0b", 12);
+      rect(820, 90, 120, 120, "#fef3c7"); rect(870, 70, 110, 160, "#171213");
+    } else {
+      ["#ef4444", "#f59e0b", "#facc15", "#22c55e", "#3b82f6", "#8b5cf6"].forEach((color, i) => rect(0, i * 180, 1080, 180, color));
+      rect(0, 850, 1080, 230, "#ffffff");
+    }
+  }
+
+  function drawUnicorn() {
+    const body = value("unicorn-body"), mane = value("unicorn-mane"), horn = value("unicorn-horn");
+    const name = value("unicorn-name").trim() || "Uni";
+    const power = value("unicorn-power");
+    drawBackground(value("unicorn-background"));
+
+    // Tail and mane
+    [[5,13],[4,14],[4,15],[5,16],[5,17],[6,18]].forEach(([x,y]) => pixel(x,y,mane));
+    [[16,6],[17,7],[17,8],[16,9],[16,10],[17,11]].forEach(([x,y]) => pixel(x,y,mane));
+    // Legs and hooves
+    [[9,18],[10,18],[9,19],[10,19],[18,18],[19,18],[18,19],[19,19]].forEach(([x,y]) => pixel(x,y,body));
+    [[9,20],[10,20],[18,20],[19,20]].forEach(([x,y]) => pixel(x,y,"#171213"));
+    // Body
+    for (let x = 7; x <= 20; x++) for (let y = 13; y <= 17; y++) pixel(x,y,body);
+    // Neck and head
+    for (let x = 17; x <= 20; x++) for (let y = 9; y <= 13; y++) pixel(x,y,body);
+    for (let x = 18; x <= 24; x++) for (let y = 6; y <= 10; y++) pixel(x,y,body);
+    pixel(25,8,body); pixel(25,9,body); pixel(24,10,"#f9a8d4");
+    pixel(18,5,body); pixel(18,6,mane);
+    // Eye and smile
+    pixel(22,8,"#171213",24); pixel(23,10,"#171213",12); pixel(24,10,"#171213",12);
+    // Horn
+    const hornColors = horn === "rainbow" ? ["#ef4444", "#f59e0b", "#22c55e", "#3b82f6"] : [horn, horn, horn, horn];
+    [[21,5],[21,4],[22,3],[22,2]].forEach(([x,y], i) => pixel(x,y,hornColors[i]));
+    // Latvia stripe saddle
+    rect(360, 468, 360, 72, "#7a1226"); rect(360, 540, 360, 36, "#ffffff"); rect(360, 576, 360, 72, "#7a1226");
+    ctx.strokeStyle = "#171213"; ctx.lineWidth = 8; ctx.strokeRect(360, 468, 360, 180);
+
+    const accessory = value("unicorn-accessory");
+    if (accessory === "basketball") {
+      ctx.fillStyle = "#e86a17"; ctx.beginPath(); ctx.arc(850, 760, 105, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#171213"; ctx.lineWidth = 9; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(745,760); ctx.lineTo(955,760); ctx.moveTo(850,655); ctx.lineTo(850,865); ctx.stroke();
+    } else if (accessory === "headband") {
+      rect(630, 216, 270, 42, "#7a1226"); rect(630, 234, 270, 12, "#ffffff");
+    } else if (accessory === "sunglasses") {
+      rect(720, 270, 105, 54, "#171213"); rect(845, 270, 105, 54, "#171213"); rect(815, 288, 40, 14, "#171213");
+    } else if (accessory === "star") {
+      ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#171213"; ctx.lineWidth = 7; ctx.beginPath();
+      for (let i = 0; i < 10; i++) { const r = i % 2 ? 48 : 105, a = -Math.PI/2 + i*Math.PI/5; const x = 850 + Math.cos(a)*r, y = 250 + Math.sin(a)*r; i ? ctx.lineTo(x,y) : ctx.moveTo(x,y); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // Souvenir frame and text
+    ctx.strokeStyle = "#171213"; ctx.lineWidth = 22; ctx.strokeRect(11, 11, 1058, 1058);
+    rect(90, 880, 900, 132, "rgba(255,255,255,.94)"); ctx.strokeStyle = "#171213"; ctx.lineWidth = 8; ctx.strokeRect(90, 880, 900, 132);
+    ctx.fillStyle = "#7a1226"; ctx.textAlign = "center"; ctx.font = "bold 58px monospace";
+    ctx.fillText(name.toUpperCase().slice(0, 24), 540, 945);
+    ctx.fillStyle = "#171213"; ctx.font = "34px monospace";
+    ctx.fillText(power.toUpperCase(), 540, 990);
+  }
+
+  fields.forEach((id) => document.querySelector(`#${id}`).addEventListener("input", drawUnicorn));
+  document.querySelector("#unicorn-random").addEventListener("click", () => {
+    fields.slice(1, -1).forEach((id) => {
+      const select = document.querySelector(`#${id}`);
+      select.selectedIndex = Math.floor(Math.random() * select.options.length);
+    });
+    const power = document.querySelector("#unicorn-power");
+    power.selectedIndex = Math.floor(Math.random() * power.options.length);
+    drawUnicorn();
+  });
+  document.querySelector("#download-unicorn").addEventListener("click", () => {
+    const safeName = (value("unicorn-name").trim() || "unicorn").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "unicorn";
+    const link = document.createElement("a");
+    link.download = `${safeName}-unicorn-souvenir.png`;
+    link.href = unicornCanvas.toDataURL("image/png");
+    link.click();
+  });
+  drawUnicorn();
+}

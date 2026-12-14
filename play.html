@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Play a retro pixel three-point shooting game and vote for your favorite Kristaps Porziņģis era.">
-  <title>Play | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=6"><script src="script.js" defer></script>
+  <title>Play | Kristaps Porziņģis</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><meta name="theme-color" content="#7a1226"><meta property="og:title" content="Kristaps Porziņģis Fan Site"><meta property="og:description" content="A retro pixel fan site celebrating KP, Latvia and The Unicorn."><meta property="og:type" content="website"><meta property="og:url" content="https://lvkp9582-cpu.github.io/kristaps-porzingis/"><link rel="stylesheet" href="style.css?v=9"><script src="script.js?v=4" defer></script>
 </head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="index.html"><span class="logo-badge">KP</span><span>PORZIŅĢIS<small>THE UNICORN</small></span></a>
@@ -57,6 +57,26 @@
     <div>
       <canvas id="player-card-canvas" width="720" height="960" aria-label="Your generated KP player card"></canvas>
       <div class="buttons"><button id="download-card" class="btn" type="button">Download card</button></div>
+    </div>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Design studio</p><h2>Design your Unicorn</h2><p class="muted">Create your own pixel Unicorn, give it a name and download it as a souvenir poster.</p></div>
+  <div class="grid two unicorn-studio">
+    <form class="card builder" id="unicorn-builder">
+      <label>Unicorn name <input id="unicorn-name" maxlength="24" value="Uni" placeholder="Name your Unicorn"></label>
+      <label>Body colour <select id="unicorn-body"><option value="#ffffff">Cloud white</option><option value="#f7d9e3">Pink dream</option><option value="#dbeafe">Sky blue</option><option value="#fef3c7">Golden cream</option><option value="#e9d5ff">Magic purple</option></select></label>
+      <label>Mane colour <select id="unicorn-mane"><option value="#7a1226">Latvia maroon</option><option value="#ec4899">Arcade pink</option><option value="#2563eb">Electric blue</option><option value="#16a34a">Champion green</option><option value="#f59e0b">Sunset gold</option></select></label>
+      <label>Horn style <select id="unicorn-horn"><option value="#f59e0b">Golden horn</option><option value="#7a1226">Maroon horn</option><option value="rainbow">Rainbow horn</option><option value="#e5e7eb">Silver horn</option></select></label>
+      <label>Background <select id="unicorn-background"><option value="latvia">Latvia flag</option><option value="court">Pixel court</option><option value="night">Starry night</option><option value="rainbow">Rainbow sky</option></select></label>
+      <label>Accessory <select id="unicorn-accessory"><option value="basketball">Basketball</option><option value="headband">Headband</option><option value="sunglasses">Sunglasses</option><option value="star">Lucky star</option><option value="none">No accessory</option></select></label>
+      <label>Superpower <select id="unicorn-power"><option>Three-point magic</option><option>Rim-protection shield</option><option>Healing sparkle</option><option>Super-speed gallop</option><option>Latvia pride</option></select></label>
+      <div class="buttons"><button id="unicorn-random" class="btn secondary" type="button">Randomise</button></div>
+    </form>
+    <div>
+      <canvas id="unicorn-canvas" width="1080" height="1080" aria-label="Your designed pixel Unicorn souvenir"></canvas>
+      <div class="buttons"><button id="download-unicorn" class="btn" type="button">Download souvenir PNG</button></div>
+      <p class="muted">Your design is created in your browser. Download it to keep or share.</p>
     </div>
   </div>
 </div></section>
