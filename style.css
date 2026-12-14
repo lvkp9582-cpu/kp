@@ -233,3 +233,20 @@ footer{border-top:4px solid var(--ink);font-family:"VT323",monospace;font-size:2
 #unicorn-canvas{display:block;width:100%;height:auto;border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);image-rendering:pixelated;background:#fff}
 .unicorn-studio{align-items:start}
 .recovery-counter .recovery-message{margin-top:18px;border-left:8px solid var(--maroon);background:var(--maroon-soft);padding:12px 16px;color:var(--maroon-dark);font-weight:700}
+
+/* Ask KP Bot */
+.kp-bot-button{position:fixed;right:20px;bottom:20px;z-index:60;border:4px solid var(--ink);background:var(--maroon);color:#fff;box-shadow:7px 7px 0 var(--ink);font-family:"Press Start 2P",monospace;font-size:12px;line-height:1.6;padding:15px 18px;cursor:pointer}
+.kp-bot-panel{position:fixed;right:20px;bottom:92px;z-index:61;width:min(390px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;border:4px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink)}
+.kp-bot-panel.open{display:flex}
+.kp-bot-head{display:flex;justify-content:space-between;align-items:center;background:var(--maroon);color:#fff;padding:15px 17px;border-bottom:4px solid var(--ink);font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.7}
+.kp-bot-head button{border:3px solid #fff;background:transparent;color:#fff;font-weight:900;cursor:pointer;padding:3px 9px}
+.kp-bot-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.kp-bot-message{max-width:88%;padding:11px 14px;border:3px solid var(--ink);font-family:"VT323",monospace;font-size:22px;line-height:1.3;background:#fff}
+.kp-bot-message.user{align-self:flex-end;background:var(--maroon-soft)}
+.kp-bot-message a{color:var(--maroon);font-weight:900}
+.kp-bot-chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:3px solid var(--ink);background:#fff}
+.kp-bot-chips button{border:3px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--maroon-soft);font-family:"VT323",monospace;font-size:19px;padding:4px 10px;cursor:pointer}
+.kp-bot-form{display:flex;border-top:4px solid var(--ink)}
+.kp-bot-form input{flex:1;min-width:0;border:0;padding:14px;font-family:"VT323",monospace;font-size:22px}
+.kp-bot-form button{border:0;border-left:4px solid var(--ink);background:var(--maroon);color:#fff;font-family:"Press Start 2P",monospace;font-size:11px;padding:0 16px;cursor:pointer}
+@media(max-width:560px){.kp-bot-button{right:14px;bottom:14px}.kp-bot-panel{right:14px;bottom:82px}}

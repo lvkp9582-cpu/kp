@@ -558,3 +558,88 @@ if (unicornCanvas) {
   });
   drawUnicorn();
 }
+
+// Ask KP Bot: free on-site assistant using built-in KP knowledge.
+(() => {
+  const button = document.createElement("button");
+  button.className = "kp-bot-button";
+  button.type = "button";
+  button.textContent = "ASK KP BOT";
+  button.setAttribute("aria-label", "Open Ask KP Bot");
+
+  const panel = document.createElement("section");
+  panel.className = "kp-bot-panel";
+  panel.setAttribute("aria-label", "Ask KP Bot chat");
+  panel.innerHTML = `
+    <div class="kp-bot-head"><span>ASK KP BOT</span><button type="button" aria-label="Close chat">×</button></div>
+    <div class="kp-bot-messages" aria-live="polite"></div>
+    <div class="kp-bot-chips"></div>
+    <form class="kp-bot-form"><input maxlength="180" placeholder="Ask about KP..." aria-label="Ask about KP"><button type="submit">SEND</button></form>`;
+  document.body.append(button, panel);
+
+  const messages = panel.querySelector(".kp-bot-messages");
+  const chips = panel.querySelector(".kp-bot-chips");
+  const form = panel.querySelector(".kp-bot-form");
+  const input = form.querySelector("input");
+
+  function addMessage(text, user = false) {
+    const item = document.createElement("div");
+    item.className = `kp-bot-message${user ? " user" : ""}`;
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+    return item;
+  }
+
+  function recoveryDays() {
+    const start = Date.UTC(2026, 10, 6);
+    const now = new Date();
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.max(1, Math.floor((today - start) / 86400000) + 1);
+  }
+
+  function answer(raw) {
+    const q = raw.toLowerCase();
+    const has = (...words) => words.some((word) => q.includes(word));
+    if (has("hello", "hi", "你好", "哈囉")) return "Hello! Ask me about KP's career, stats, teams, championship, recovery or latest news.";
+    if (has("how tall", "height", "幾高", "身高")) return "KP is listed at 7 ft 2 in (2.18 m). That height, shooting range and rim protection are why fans call him The Unicorn.";
+    if (has("born", "birthday", "age", "出生", "生日", "幾歲")) return "Kristaps Porziņģis was born on 2 August 1995 in Liepāja, Latvia.";
+    if (has("where is he from", "latvia", "country", "邊度", "拉脫維亞", "國籍")) return "KP is from Liepāja, Latvia. The maroon and white design of this site is inspired by the Latvian flag.";
+    if (has("draft", "選秀")) return "KP was drafted fourth overall by the New York Knicks in the 2015 NBA Draft.";
+    if (has("team", "teams", "career", "球隊", "生涯", "效力")) return "His career path is Sevilla, New York Knicks, Dallas Mavericks, Washington Wizards, Boston Celtics, Atlanta Hawks and Golden State Warriors.";
+    if (has("champion", "championship", "title", "冠軍")) return "KP won the NBA championship with the Boston Celtics in 2024.";
+    if (has("all-star", "all star", "明星")) return "KP became an NBA All-Star in 2018. He was also named to the NBA All-Rookie First Team in 2016.";
+    if (has("stats", "points", "rebounds", "blocks", "數據", "得分", "籃板", "封阻")) return "Through the 2025–26 season, KP averaged 19.5 points, 7.6 rebounds, 1.9 assists and 1.8 blocks per game, shooting 36.4% from three.";
+    if (has("best season", "最佳賽季", "最好賽季")) return "By scoring average, his best season was 2022–23 with Washington: 23.2 points, 8.4 rebounds and 1.5 blocks per game.";
+    if (has("unicorn", "nickname", "花名", "暱稱")) return "KP is called The Unicorn because very few 7-foot-2 players can protect the rim and shoot three-pointers like he can.";
+    if (has("recovery", "health", "injury", "return", "休養", "健康", "傷", "復出", "暫別")) return `KP announced on 6 November 2026 that he was stepping away from basketball to prioritise his health. Today is Day ${recoveryDays()} of recovery. No return date has been confirmed.`;
+    if (has("news", "latest", "新聞", "最新", "消息")) return "Open the News page for automatically updated KP headlines from major sports sources. Some headlines may describe trade rumours, so always check the source.";
+    if (has("game", "play", "unicorn design", "遊戲", "下載")) return "Visit the Play page for the pixel shooting game, Quiz Battle, Build Your KP card and Design Your Unicorn souvenir maker.";
+    if (has("position", "位置")) return "KP plays forward and center.";
+    if (has("thank", "多謝", "謝謝")) return "You are welcome! Health first, KP. 🇱🇻";
+    return "I can answer questions about KP's height, birthplace, draft, teams, stats, championship, nickname, recovery and latest news. Try one of the suggested questions below.";
+  }
+
+  const suggestions = ["How tall is KP?", "What are his stats?", "Which teams has he played for?", "How is his recovery going?", "Latest KP news"];
+  suggestions.forEach((text) => {
+    const chip = document.createElement("button");
+    chip.type = "button"; chip.textContent = text;
+    chip.addEventListener("click", () => { addMessage(text, true); addMessage(answer(text)); });
+    chips.appendChild(chip);
+  });
+
+  addMessage("Hi! I am KP Bot. Ask me anything about Kristaps Porziņģis — it is free and works right here on the site.");
+  button.addEventListener("click", () => {
+    panel.classList.toggle("open");
+    if (panel.classList.contains("open")) input.focus();
+  });
+  panel.querySelector(".kp-bot-head button").addEventListener("click", () => panel.classList.remove("open"));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    addMessage(text, true);
+    input.value = "";
+    setTimeout(() => addMessage(answer(text)), 250);
+  });
+})();
