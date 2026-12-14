@@ -438,6 +438,26 @@ document.querySelectorAll("[data-recovery-start]").forEach((counter) => {
   const todayUtc = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
   const days = Math.max(1, Math.floor((todayUtc - start) / 86400000) + 1);
   counter.querySelectorAll("[data-recovery-days]").forEach((el) => { el.textContent = days; });
+  const messages = [
+    "Health first, KP. Take all the time you need.",
+    "One day at a time, Unicorn. We are with you.",
+    "Rest is part of the comeback. Stay strong, KP.",
+    "Latvia is proud of you, on and off the court.",
+    "No pressure, no rush — just get well, KP.",
+    "Your health matters more than any game.",
+    "Small steps every day. We believe in you, KP.",
+    "Take care of yourself first, Unicorn.",
+    "Fans around the world are sending you strength.",
+    "Recovery is your game right now. Play it your way.",
+    "We will be here when you are ready, KP.",
+    "Stay patient, stay positive, stay Unicorn.",
+    "Wishing you calm days and better health, KP.",
+    "You do not have to rush for anyone. Heal well."
+  ];
+  let message = messages[(days - 1) % messages.length];
+  if (days === 50) message = "Merry Christmas, KP. Health first — take all the time you need.";
+  if (days === 100) message = "Day 100 of recovery. Still with you, KP — health first, always.";
+  counter.querySelectorAll("[data-recovery-message]").forEach((el) => { el.textContent = message; });
 });
 
 // Design Your Unicorn souvenir maker
