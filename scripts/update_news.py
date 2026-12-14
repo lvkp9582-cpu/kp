@@ -65,7 +65,7 @@ def parse_date(value: str) -> datetime:
 def fetch_items() -> list[dict[str, str]]:
     request = urllib.request.Request(
         RSS_URL,
-        headers={"User-Agent": "KP fan site news updater/1.0 (+https://github.com/lvkp9582-cpu/kristaps-porzingis)"},
+        headers={"User-Agent": "KP fan site news updater/1.0 (+https://github.com/lvkp9582-cpu/kp)"},
     )
     with urllib.request.urlopen(request, timeout=30) as response:
         root = ET.fromstring(response.read())

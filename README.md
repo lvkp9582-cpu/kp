@@ -28,7 +28,7 @@ Then visit <http://localhost:8000>.
 4. Select the `main` branch and the `/ (root)` folder, then click **Save**.
 5. After GitHub finishes deploying, the site should be available at:
 
-   `https://lvkp9582-cpu.github.io/kristaps-porzingis/`
+   `https://lvkp9582-cpu.github.io/kp/`
 
 ## Disclaimer
 

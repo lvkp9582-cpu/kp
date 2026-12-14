@@ -378,7 +378,7 @@ if (guestbookForm) {
 const shareButton = document.querySelector("#share-site");
 if (shareButton) {
   shareButton.addEventListener("click", async () => {
-    const data = { title: "Kristaps Porziņģis Fan Site", text: "A retro pixel fan site celebrating KP and Latvia.", url: "https://lvkp9582-cpu.github.io/kristaps-porzingis/" };
+    const data = { title: "Kristaps Porziņģis Fan Site", text: "A retro pixel fan site celebrating KP and Latvia.", url: "https://lvkp9582-cpu.github.io/kp/" };
     if (navigator.share) await navigator.share(data);
     else { await navigator.clipboard.writeText(data.url); shareButton.textContent = "Link copied!"; }
   });
