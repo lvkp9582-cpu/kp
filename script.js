@@ -654,60 +654,14 @@ if (unicornCanvas) {
 })();
 
 
-// Dark pixel mode, text size, mobile bottom navigation, video filters
-(() => {
-  const rootEl = document.documentElement;
-  const savedTheme = localStorage.getItem("kp-theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  rootEl.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
-  const savedText = localStorage.getItem("kp-text-size");
-  if (savedText) rootEl.dataset.textSize = savedText;
-  const navEl = document.querySelector("nav");
-  if (navEl) {
-    const themeButton = document.createElement("button");
-    themeButton.type = "button";
-    themeButton.className = "lang-toggle theme-toggle";
-    const paintTheme = () => {
-      themeButton.textContent = rootEl.dataset.theme === "dark" ? "☀" : "☾";
-      themeButton.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    };
-    themeButton.addEventListener("click", () => {
-      rootEl.dataset.theme = rootEl.dataset.theme === "dark" ? "light" : "dark";
-      localStorage.setItem("kp-theme", rootEl.dataset.theme);
-      paintTheme();
-    });
-    paintTheme();
-    navEl.appendChild(themeButton);
-    const textButton = document.createElement("button");
-    textButton.type = "button";
-    textButton.className = "lang-toggle text-toggle";
-    textButton.textContent = "A+";
-    textButton.setAttribute("aria-label", "Toggle larger text");
-    textButton.addEventListener("click", () => {
-      const large = rootEl.dataset.textSize === "large";
-      rootEl.dataset.textSize = large ? "" : "large";
-      localStorage.setItem("kp-text-size", rootEl.dataset.textSize);
-    });
-    navEl.appendChild(textButton);
-  }
-  const bottomNav = document.createElement("nav");
-  bottomNav.className = "mobile-bottom-nav";
-  bottomNav.setAttribute("aria-label", "Mobile navigation");
-  const page = location.pathname.split("/").pop() || "index.html";
-  [["index.html","Home"],["stats.html","Stats"],["highlights.html","Videos"],["play.html","Play"],["news.html","News"]].forEach(([href,label]) => {
-    const a = document.createElement("a");
-    a.href = href; a.textContent = label;
-    if (href === page) a.setAttribute("aria-current", "page");
-    bottomNav.appendChild(a);
-  });
-  document.body.appendChild(bottomNav);
-  document.querySelectorAll("[data-video-filter]").forEach((button) => {
-    button.addEventListener("click", () => {
-      document.querySelectorAll("[data-video-filter]").forEach((b) => b.classList.toggle("active", b === button));
-      const filter = button.dataset.videoFilter;
-      document.querySelectorAll(".video-card").forEach((card) => {
-        card.hidden = filter !== "all" && card.dataset.videoCategory !== filter;
-      });
+
+// Highlights video category filters
+document.querySelectorAll("[data-video-filter]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-video-filter]").forEach((b) => b.classList.toggle("active", b === button));
+    const filter = button.dataset.videoFilter;
+    document.querySelectorAll(".video-card").forEach((card) => {
+      card.hidden = filter !== "all" && card.dataset.videoCategory !== filter;
     });
   });
-})();
+});
