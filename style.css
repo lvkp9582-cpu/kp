@@ -259,28 +259,3 @@ footer{border-top:4px solid var(--ink);font-family:"VT323",monospace;font-size:2
 
 
 
-/* Compact hero: text first, flag as banner */
-.hero{padding:54px 0 44px}
-.hero-grid{grid-template-columns:1fr;gap:30px}
-.hero-grid>div:first-child{max-width:820px}
-.flag-card{min-height:0;height:168px;grid-template-rows:1fr 1.15fr 1fr;box-shadow:9px 9px 0 var(--ink)}
-.flag-center{display:flex;flex-direction:row;justify-content:center;align-items:center;gap:26px;padding:10px 18px}
-.flag-kp{font-size:54px;text-shadow:4px 4px 0 var(--maroon-soft)}
-.flag-name{font-size:19px}
-.flag-sub{font-size:23px}
-@media(max-width:820px){
-  .nav{flex-direction:row;align-items:center;gap:12px;padding:12px 0}
-  .logo{font-size:11px;gap:8px;flex:0 0 auto}
-  .logo-badge{width:38px;height:38px}
-  header nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px 2px 8px}
-  header nav::-webkit-scrollbar{display:none}
-  header nav a{white-space:nowrap;font-size:19px;padding:6px 10px}
-  .lang-toggle{flex:0 0 auto}
-  .hero{padding:36px 0 34px}
-  h1{font-size:clamp(30px,9vw,44px)}
-  .flag-card{height:132px}
-  .flag-center{gap:14px;flex-wrap:wrap}
-  .flag-kp{font-size:40px}
-  .flag-name{font-size:14px}
-  .flag-sub{display:none}
-}
