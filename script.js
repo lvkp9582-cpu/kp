@@ -212,7 +212,7 @@ const dailyFacts = [
   "He made the NBA All-Rookie First Team in 2016.",
   "KP became an NBA All-Star in 2018.",
   "He won an NBA championship with the Boston Celtics in 2024.",
-  "At 7 ft 2 in, KP combines rim protection with genuine three-point range.",
+  "At 7 ft 3 in, KP combines rim protection with genuine three-point range.",
   "Before the NBA, Porziņģis developed in Spain with Sevilla."
 ];
 const dailyFact = document.querySelector("#daily-fact");
@@ -229,7 +229,7 @@ if (quizQuestion) {
     ["Which team drafted KP?", ["Mavericks", "Celtics", "Knicks", "Wizards"], 2],
     ["What is KP's nickname?", ["The Unicorn", "The Latvian Laser", "Big Z", "The Tower"], 0],
     ["With which team did KP win the 2024 title?", ["Heat", "Celtics", "Knicks", "Warriors"], 1],
-    ["How tall is KP listed?", ["6 ft 10 in", "7 ft 0 in", "7 ft 2 in", "7 ft 4 in"], 2]
+    ["How tall is KP listed?", ["6 ft 10 in", "7 ft 0 in", "7 ft 3 in", "7 ft 4 in"], 2]
   ];
   let index = 0, score = 0, lives = 3;
   const optionsBox = document.querySelector("#quiz-options");
@@ -315,7 +315,7 @@ if (seasonLog) {
 const compareSelect = document.querySelector("#compare-select");
 if (compareSelect) {
   const players = {
-    kp: ["Kristaps Porziņģis", "7 ft 2 in", "19.5", "36.4%", "1.8"],
+    kp: ["Kristaps Porziņģis", "7 ft 3 in", "19.5", "36.4%", "1.8"],
     wembanyama: ["Victor Wembanyama", "7 ft 4 in", "22.5", "35.2%", "3.8"],
     holmgren: ["Chet Holmgren", "7 ft 1 in", "16.6", "37.2%", "2.3"],
     davis: ["Anthony Davis", "6 ft 10 in", "24.1", "29.6%", "2.3"]
@@ -610,7 +610,7 @@ if (unicornCanvas) {
       }
       return q.includes(word);
     });
-    if (has("how tall", "height", "幾高", "身高")) return "KP is listed at 7 ft 2 in (2.18 m). That height, shooting range and rim protection are why fans call him The Unicorn.";
+    if (has("how tall", "height", "幾高", "身高")) return "KP is 7 ft 3 in (2.21 m). He measured 7 ft 2 and three-quarter inches barefoot in 2019, so 7 ft 3 is the rounded height. That height, shooting range and rim protection are why fans call him The Unicorn.";
     if (has("born", "birthday", "age", "出生", "生日", "幾歲")) return "Kristaps Porziņģis was born on 2 August 1995 in Liepāja, Latvia.";
     if (has("where is he from", "latvia", "country", "邊度", "拉脫維亞", "國籍")) return "KP is from Liepāja, Latvia. The maroon and white design of this site is inspired by the Latvian flag.";
     if (has("draft", "選秀")) return "KP was drafted fourth overall by the New York Knicks in the 2015 NBA Draft.";
@@ -619,7 +619,7 @@ if (unicornCanvas) {
     if (has("all-star", "all star", "明星")) return "KP became an NBA All-Star in 2018. He was also named to the NBA All-Rookie First Team in 2016.";
     if (has("stats", "points", "rebounds", "blocks", "數據", "得分", "籃板", "封阻")) return "Through the 2025–26 season, KP averaged 19.5 points, 7.6 rebounds, 1.9 assists and 1.8 blocks per game, shooting 36.4% from three.";
     if (has("best season", "最佳賽季", "最好賽季")) return "By scoring average, his best season was 2022–23 with Washington: 23.2 points, 8.4 rebounds and 1.5 blocks per game.";
-    if (has("unicorn", "nickname", "花名", "暱稱")) return "KP is called The Unicorn because very few 7-foot-2 players can protect the rim and shoot three-pointers like he can.";
+    if (has("unicorn", "nickname", "花名", "暱稱")) return "KP is called The Unicorn because very few 7-foot-3 players can protect the rim and shoot three-pointers like he can.";
     if (has("recovery", "health", "injury", "return", "休養", "健康", "傷", "復出", "暫別")) return `KP announced on 6 November 2026 that he was stepping away from basketball to prioritise his health. Today is Day ${recoveryDays()} of recovery. No return date has been confirmed.`;
     if (has("news", "latest", "新聞", "最新", "消息")) return "Open the News page for automatically updated KP headlines from major sports sources. Some headlines may describe trade rumours, so always check the source.";
     if (has("game", "play", "unicorn design", "遊戲", "下載")) return "Visit the Play page for the pixel shooting game, Quiz Battle, Build Your KP card and Design Your Unicorn souvenir maker.";
