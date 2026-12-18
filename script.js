@@ -600,8 +600,16 @@ if (unicornCanvas) {
 
   function answer(raw) {
     const q = raw.toLowerCase();
-    const has = (...words) => words.some((word) => q.includes(word));
-    if (has("hello", "hi", "你好", "哈囉")) return "Hello! Ask me about KP's career, stats, teams, championship, recovery or latest news.";
+    // Match English keywords as whole words/phrases so short words like
+    // "hi" and "age" do not trigger inside "his", "which" or "average".
+    // Chinese keywords have no word boundaries, so keep substring matching.
+    const has = (...words) => words.some((word) => {
+      if (/^[a-z0-9 -]+$/.test(word)) {
+        const pattern = word.replace(/-/g, "\\-").replace(/ /g, "\\s+");
+        return new RegExp(`(^|[^a-z0-9])${pattern}(?=$|[^a-z0-9])`).test(q);
+      }
+      return q.includes(word);
+    });
     if (has("how tall", "height", "幾高", "身高")) return "KP is listed at 7 ft 2 in (2.18 m). That height, shooting range and rim protection are why fans call him The Unicorn.";
     if (has("born", "birthday", "age", "出生", "生日", "幾歲")) return "Kristaps Porziņģis was born on 2 August 1995 in Liepāja, Latvia.";
     if (has("where is he from", "latvia", "country", "邊度", "拉脫維亞", "國籍")) return "KP is from Liepāja, Latvia. The maroon and white design of this site is inspired by the Latvian flag.";
@@ -616,6 +624,7 @@ if (unicornCanvas) {
     if (has("news", "latest", "新聞", "最新", "消息")) return "Open the News page for automatically updated KP headlines from major sports sources. Some headlines may describe trade rumours, so always check the source.";
     if (has("game", "play", "unicorn design", "遊戲", "下載")) return "Visit the Play page for the pixel shooting game, Quiz Battle, Build Your KP card and Design Your Unicorn souvenir maker.";
     if (has("position", "位置")) return "KP plays forward and center.";
+    if (has("hello", "hi", "你好", "哈囉")) return "Hello! Ask me about KP's career, stats, teams, championship, recovery or latest news.";
     if (has("thank", "多謝", "謝謝")) return "You are welcome! Health first, KP. 🇱🇻";
     return "I can answer questions about KP's height, birthplace, draft, teams, stats, championship, nickname, recovery and latest news. Try one of the suggested questions below.";
   }
@@ -641,5 +650,64 @@ if (unicornCanvas) {
     addMessage(text, true);
     input.value = "";
     setTimeout(() => addMessage(answer(text)), 250);
+  });
+})();
+
+
+// Dark pixel mode, text size, mobile bottom navigation, video filters
+(() => {
+  const rootEl = document.documentElement;
+  const savedTheme = localStorage.getItem("kp-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  rootEl.dataset.theme = savedTheme || (prefersDark ? "dark" : "light");
+  const savedText = localStorage.getItem("kp-text-size");
+  if (savedText) rootEl.dataset.textSize = savedText;
+  const navEl = document.querySelector("nav");
+  if (navEl) {
+    const themeButton = document.createElement("button");
+    themeButton.type = "button";
+    themeButton.className = "lang-toggle theme-toggle";
+    const paintTheme = () => {
+      themeButton.textContent = rootEl.dataset.theme === "dark" ? "☀" : "☾";
+      themeButton.setAttribute("aria-label", rootEl.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    };
+    themeButton.addEventListener("click", () => {
+      rootEl.dataset.theme = rootEl.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("kp-theme", rootEl.dataset.theme);
+      paintTheme();
+    });
+    paintTheme();
+    navEl.appendChild(themeButton);
+    const textButton = document.createElement("button");
+    textButton.type = "button";
+    textButton.className = "lang-toggle text-toggle";
+    textButton.textContent = "A+";
+    textButton.setAttribute("aria-label", "Toggle larger text");
+    textButton.addEventListener("click", () => {
+      const large = rootEl.dataset.textSize === "large";
+      rootEl.dataset.textSize = large ? "" : "large";
+      localStorage.setItem("kp-text-size", rootEl.dataset.textSize);
+    });
+    navEl.appendChild(textButton);
+  }
+  const bottomNav = document.createElement("nav");
+  bottomNav.className = "mobile-bottom-nav";
+  bottomNav.setAttribute("aria-label", "Mobile navigation");
+  const page = location.pathname.split("/").pop() || "index.html";
+  [["index.html","Home"],["stats.html","Stats"],["highlights.html","Videos"],["play.html","Play"],["news.html","News"]].forEach(([href,label]) => {
+    const a = document.createElement("a");
+    a.href = href; a.textContent = label;
+    if (href === page) a.setAttribute("aria-current", "page");
+    bottomNav.appendChild(a);
+  });
+  document.body.appendChild(bottomNav);
+  document.querySelectorAll("[data-video-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll("[data-video-filter]").forEach((b) => b.classList.toggle("active", b === button));
+      const filter = button.dataset.videoFilter;
+      document.querySelectorAll(".video-card").forEach((card) => {
+        card.hidden = filter !== "all" && card.dataset.videoCategory !== filter;
+      });
+    });
   });
 })();
