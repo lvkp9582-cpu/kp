@@ -271,3 +271,13 @@ footer{border-top:4px solid var(--ink);font-family:"VT323",monospace;font-size:2
 .photo-card figcaption a{color:var(--maroon);font-weight:800}
 @media(max-width:900px){.photo-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.photo-grid{grid-template-columns:1fr}.photo-card img{height:380px}}
+
+
+/* Trophy room */
+.trophy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.trophy-card{position:relative;border:4px solid var(--ink);background:var(--paper);padding:26px;box-shadow:8px 8px 0 var(--maroon-soft)}
+.trophy-card.champion{background:linear-gradient(180deg,#fff7e0,var(--paper));box-shadow:8px 8px 0 #c99700}
+.trophy-icon{font-size:44px;line-height:1;color:#c99700;text-shadow:3px 3px 0 var(--ink);margin-bottom:14px}
+.trophy-card h3{margin:10px 0 8px}
+@media(max-width:900px){.trophy-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.trophy-grid{grid-template-columns:1fr}}
